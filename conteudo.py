@@ -5,57 +5,65 @@ import streamlit as st
 def render_aba_cartilha():
     st.subheader("📘 Educação Financeira, Direito Imobiliário e Planejamento Urbano")
     st.info(
-        "Unimos **Engenharia de Custos**, **Direito Imobiliário (Código Civil)** e **Planejamento Urbano** "
-        "para orientar compras e investimentos imobiliários seguros."
+        "Esta cartilha interativa une **Engenharia de Custos**, **Direito Imobiliário (Código Civil)** e "
+        "**Planejamento Urbano** para ajudar famílias e pequenos investidores a comprar e regularizar imóveis com segurança."
     )
 
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("### 💰 1. Educação Financeira Imobiliária")
-        with st.expander("📌 Custos Ocultos na Aquisição", expanded=True):
+        with st.expander("📌 Custos Ocultos na Aquisição (O preço real do imóvel)", expanded=True):
             st.markdown(
-                "O custo real vai além do anúncio. Some sempre:\n"
-                "- **ITBI, escritura e registro** (~3% a 5% do valor);\n"
-                "- **Reformas e regularização** (averbação ou Habite-se);\n"
-                "- **Custos recorrentes** (IPTU, manutenção e vacância)."
+                "O investimento inicial **não é apenas o valor anunciado**. Some sempre:\n"
+                "- **ITBI** (imposto de transmissão), **escritura** e **registro** (~3% a 5% do imóvel);\n"
+                "- **Reformas e regularização** (pintura, elétrica, averbação ou Habite-se);\n"
+                "- **Custos recorrentes** (IPTU, manutenção e eventual vacância)."
             )
-        with st.expander("📈 VPL, TIR e Payback"):
+        with st.expander("📈 VPL — Valor Presente Líquido (e a TMA)", expanded=True):
             st.markdown(
-                "- **VPL (Valor Presente Líquido):** traz ganhos futuros para hoje descontando a **TMA**. "
-                "**VPL > 0** indica negócio viável; **VPL <= 0** pede renegociação.\n"
-                "- **TIR (Taxa Interna de Retorno):** rentabilidade anual real do imóvel (ideal: **TIR > TMA**).\n"
-                "- **Payback (Simples e Descontado):** anos para recuperar o capital investido (o descontado considera o valor do dinheiro no tempo)."
+                "Traz todos os aluguéis e o valor futuro de revenda para o **dinheiro de hoje**, "
+                "descontando a sua **TMA** (Taxa Mínima de Atratividade — ex.: rendimento da renda fixa/Selic).\n"
+                "- **VPL positivo (> R$ 0):** gera ganho real acima da TMA (**negócio viável**).\n"
+                "- **VPL igual a zero:** empata com a aplicação financeira de referência.\n"
+                "- **VPL negativo (< R$ 0):** o retorno não compensa o risco (**renegocie o preço**)."
             )
-        with st.expander("🗺️ Plano Diretor, Zoneamento e Taxa de Ocupação"):
+        with st.expander("📊 TIR — Taxa Interna de Retorno"):
             st.markdown(
-                "Regido pelo **Estatuto da Cidade (Lei nº 10.257/2001)**:\n"
-                "- **Zoneamento:** define usos permitidos no bairro (residencial, comercial ou misto);\n"
-                "- **Taxa de Ocupação (TO):** **(Área térreo ÷ Terreno) × 100**. Exceder o limite trava o **Habite-se** e financiamentos."
+                "Mostra qual é a **rentabilidade anual real (%)** do imóvel somando aluguéis líquidos e valorização.\n"
+                "- Regra prática: compare sempre a **TIR** com a **TMA**.\n"
+                "- Se **TIR > TMA**, o imóvel rende mais do que a alternativa financeira escolhida."
+            )
+        with st.expander("⏳ Payback Simples x Payback Descontado"):
+            st.markdown(
+                "Indica em **quantos anos** o capital total investido retorna para o seu bolso.\n"
+                "- **Payback Simples:** soma os retornos sem descontar o efeito dos juros no tempo.\n"
+                "- **Payback Descontado:** considera o valor do dinheiro no tempo pela TMA (mais rigoroso e realista)."
             )
 
     with c2:
-        st.markdown("### ⚖️ 2. Direito Civil e Direito Imobiliário na Prática")
-        with st.expander("🏛️ Regra de Ouro: Proprietário x Posseiro (Código Civil)", expanded=True):
+        st.markdown("### ⚖️ 2. Planejamento Urbano e Direito Imobiliário")
+        with st.expander("🗺️ Plano Diretor, Zoneamento e Taxa de Ocupação"):
             st.markdown(
-                "O **Direito Imobiliário** nasce no **Direito Civil** (Livro III — Direito das Coisas, Lei nº 10.406/2002). "
+                "Previsto no **Estatuto da Cidade (Lei nº 10.257/2001)**, o Plano Diretor organiza o solo urbano:\n"
+                "- **Zoneamento:** define o uso permitido no bairro (residencial, comercial ou misto);\n"
+                "- **Taxa de Ocupação (TO):** **(Área no térreo ÷ Terreno) × 100**. Construir acima do limite trava o **Habite-se** e financiamentos."
+            )
+        with st.expander("🏛️ Direito Civil: Proprietário x Posseiro (Art. 1.245 CC)", expanded=True):
+            st.markdown(
+                "O **Direito Imobiliário** fundamenta-se no **Direito Civil** (Direito das Coisas — Lei nº 10.406/2002). "
                 "Pelo **Art. 1.245 do Código Civil**, a propriedade só se transfere com o **registro do título na matrícula** "
                 "do Cartório de Registro de Imóveis.\n\n"
-                "- **Proprietário (Art. 1.228):** tem o nome registrado na matrícula. Possui o direito pleno de **usar, gozar, dispor e reaver** "
-                "o bem, podendo financiar, dar em garantia e vender com segurança jurídica.\n"
-                "- **Posseiro (Art. 1.196):** exerce o poder de fato sobre o imóvel (mora, aluga ou cuida), mas **não tem registro na matrícula** "
-                "— caso típico de quem compra só com *contrato de gaveta* ou recibo.\n"
-                "- **Risco financeiro e legal:** sem registro, o bem segue legalmente em nome do antigo dono (sujeito a penhora por dívidas dele), "
-                "não aceita financiamento bancário e sofre deságio na revenda."
+                "- **Proprietário (Art. 1.228):** nome na matrícula; direito pleno de **usar, gozar, dispor e reaver**, com acesso a financiamento e segurança jurídica.\n"
+                "- **Posseiro (Art. 1.196):** exerce poder de fato (mora ou aluga), mas **sem registro na matrícula** (comum em *contrato de gaveta* ou recibo).\n"
+                "- **Risco:** o imóvel segue legalmente em nome do antigo dono (sujeito a penhora por dívidas dele), não financia e sofre deságio na revenda."
             )
-        with st.expander("📜 Usucapião: quando a posse se transforma em propriedade", expanded=True):
+        with st.expander("📜 Usucapião: quando a posse vira propriedade", expanded=True):
             st.markdown(
-                "A **usucapião** (Arts. 1.238 a 1.244 do Código Civil) é o meio legal pelo qual o **posseiro** pode conquistar "
-                "a **propriedade formal** e registrar matrícula, efetivando a **função social da propriedade**.\n\n"
-                "- **Requisitos essenciais:** posse **mansa, pacífica e contínua** (sem oposição) com **ânimo de dono** (*animus domini*) pelo prazo legal.\n"
-                "- **Modalidades comuns:** *Especial Urbana* (5 anos, até 250 m², moradia e único imóvel), "
-                "*Ordinária* (10 anos com justo título e boa-fé) e *Extraordinária* (15 anos, ou 10 anos com moradia/obras).\n"
-                "- **Vias de regularização:** **judicial** ou **extrajudicial** (direto em cartório — Art. 216-A da Lei de Registros Públicos, "
-                "mais ágil sem litígio, com advogado e planta técnica). *Atenção: bens públicos não podem ser usucapidos.*"
+                "A **usucapião** (Arts. 1.238 a 1.244 do Código Civil) permite ao **posseiro** adquirir a **propriedade formal** "
+                "e abrir matrícula, cumprindo a **função social da propriedade**.\n\n"
+                "- **Requisitos:** posse **mansa, pacífica, contínua** (sem oposição) e com **ânimo de dono** (*animus domini*).\n"
+                "- **Modalidades:** *Especial Urbana* (5 anos, até 250 m², moradia e único imóvel), *Ordinária* (10 anos, justo título e boa-fé) e *Extraordinária* (15 anos, ou 10 com moradia/obras).\n"
+                "- **Vias:** **judicial** ou **extrajudicial** em cartório (Art. 216-A da Lei de Registros Públicos, com advogado e planta). *Bens públicos não sofrem usucapião.*"
             )
 
     st.divider()
@@ -63,7 +71,7 @@ def render_aba_cartilha():
     st.warning(
         "**Atenção:** esta ferramenta apoia a triagem inicial, mas **não substitui o Corretor de Imóveis credenciado (CRECI)**.\n\n"
         "1. **Avaliação Real de Mercado:** evita pagar acima do valor justo por m²;\n"
-        "2. **Propriedade x Posse:** analisa matrícula, certidões e identifica se o bem exige regularização ou usucapião (com suporte jurídico);\n"
+        "2. **Propriedade x Posse:** confere matrícula, certidões e identifica necessidade de regularização ou usucapião;\n"
         "3. **Crédito e Valorização:** garante contratos seguros, viabiliza financiamento bancário e protege o valor de revenda."
     )
 
