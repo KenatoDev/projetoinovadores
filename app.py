@@ -2,8 +2,9 @@ import pandas as pd
 import streamlit as st
 from motor import calcular_vpl, calcular_tir, calcular_payback, fmt_brl, gerar_pdf
 from planilha import gerar_excel
+from conteudo import render_aba_cartilha, render_aba_troca_experiencia
 
-st.set_page_config(page_title="Viabilidade & Regularizacao", page_icon="🏠", layout="wide")
+st.set_page_config(page_title="Viabilidade & Regularização", page_icon="🏠", layout="wide")
 st.title("🏠 Análise de Viabilidade Econômico-Financeira e Regularização Imobiliária")
 st.caption("Gestão em Negócios Imobiliários — Paulo Kenato Gomes Francisco Carvalho (Matrícula: 01870493)")
 
@@ -42,28 +43,15 @@ dados = dict(
     tma=tma, pb_simples_txt=pb_s_txt, pb_desc_txt=pb_d_txt,
 )
 
-aba1, aba2, aba3 = st.tabs(["📘 1. Cartilha Didática", "📊 2. Simulador Financeiro", "🏛️ 3. Checklist Plano Diretor"])
+aba1, aba2, aba3, aba4 = st.tabs([
+    "📘 1. Cartilha Didática",
+    "📊 2. Simulador Financeiro",
+    "🏛️ 3. Checklist & Segurança Jurídica",
+    "🤝 4. Troca de Experiência",
+])
 
 with aba1:
-    st.subheader("Guia Prático para Decisões Seguras no Mercado Imobiliário Local")
-    st.info("Cruza indicadores de Engenharia Econômica (VPL, TIR e Payback) com diretrizes do Plano Diretor e Registro de Imóveis.")
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown(
-            "### 💰 Pilar 1: Viabilidade Financeira\n"
-            "* **Custos Ocultos:** some ITBI, escritura, registro e reformas.\n"
-            "* **VPL > 0:** negócio gera riqueza acima da TMA.\n"
-            "* **TIR > TMA:** rentabilidade anual supera a taxa mínima.\n"
-            "* **Payback:** tempo de retorno do capital investido."
-        )
-    with c2:
-        st.markdown(
-            "### 🏛️ Pilar 2: Regularização e Plano Diretor\n"
-            "* **Matrícula Atualizada:** evite contratos de gaveta.\n"
-            "* **Zoneamento:** confirme o uso permitido na prefeitura.\n"
-            "* **Taxa de Ocupação:** respeite o limite do terreno para obter Habite-se.\n"
-            "* **Função Social:** imóvel regular protege e valoriza o patrimônio."
-        )
+    render_aba_cartilha()
 
 with aba2:
     st.subheader(f"Análise Econômico-Financeira — {nome_imovel}")
@@ -75,7 +63,7 @@ with aba2:
     if vpl > 0 and tir and tir * 100 > tma:
         st.success("✅ **VIÁVEL:** Retorno acima da TMA (VPL positivo e TIR superior à taxa mínima).")
     else:
-        st.error("⚠️ **INVIÁVEL:** Retorno abaixo da TMA. Renegocie preço ou revise custos.")
+        st.error("⚠️ **INVIÁVEL:** Retorno abaixo da TMA. Renegocie o preço ou revise custos com auxílio técnico.")
     df = pd.DataFrame({
         "Ano": list(range(prazo_anos + 1)),
         "Fluxo de Caixa (R$)": [round(f, 2) for f in fluxos],
@@ -87,7 +75,7 @@ with aba2:
     g2.bar_chart(df.set_index("Ano")[["Fluxo Descontado (R$)", "Acumulado Descontado (R$)"]])
 
 with aba3:
-    st.subheader("Checklist de Regularização Documental e Plano Diretor")
+    st.subheader("Checklist de Regularização, Valorização e Plano Diretor")
     u1, u2 = st.columns(2)
     with u1:
         c_mat = st.checkbox("Matrícula atualizada no Registro de Imóveis (< 30 dias)", True)
@@ -107,28 +95,36 @@ with aba3:
         (st.success if c_to else st.error)(f"Taxa de Ocupação: **{to_calc:.1f}%** (Limite: {to_max:.1f}%)")
 
     chk = [
-        {"categoria": "Documental", "item": "Matricula atualizada (< 30 dias)", "ok": c_mat},
-        {"categoria": "Documental", "item": "Certidao de Onus Reais sem pendencias", "ok": c_onu},
-        {"categoria": "Documental", "item": "Certidao Negativa de IPTU", "ok": c_ipt},
-        {"categoria": "Documental", "item": "Construcao averbada / Habite-se", "ok": c_hab},
-        {"categoria": "Plano Diretor", "item": "Zoneamento compativel", "ok": c_zon},
-        {"categoria": "Plano Diretor", "item": "Recuos obrigatorios atendidos", "ok": c_rec},
-        {"categoria": "Plano Diretor", "item": "Livre de area de risco e cumpre funcao social", "ok": c_fun},
-        {"categoria": "Plano Diretor", "item": f"Taxa de Ocupacao ({to_calc:.1f}% <= {to_max:.1f}%)", "ok": c_to},
+        {"categoria": "Documental", "item": "Matrícula atualizada (< 30 dias)", "ok": c_mat},
+        {"categoria": "Documental", "item": "Certidão de Ônus Reais sem pendências", "ok": c_onu},
+        {"categoria": "Documental", "item": "Certidão Negativa de IPTU", "ok": c_ipt},
+        {"categoria": "Documental", "item": "Construção averbada / Habite-se", "ok": c_hab},
+        {"categoria": "Plano Diretor", "item": "Zoneamento compatível", "ok": c_zon},
+        {"categoria": "Plano Diretor", "item": "Recuos obrigatórios atendidos", "ok": c_rec},
+        {"categoria": "Plano Diretor", "item": "Livre de área de risco e cumpre função social", "ok": c_fun},
+        {"categoria": "Plano Diretor", "item": f"Taxa de Ocupação ({to_calc:.1f}% <= {to_max:.1f}%)", "ok": c_to},
     ]
     score = (sum(i["ok"] for i in chk) / len(chk)) * 100
     st.divider()
     r1, r2 = st.columns([1, 2])
     r1.metric("Segurança Jurídica e Urbanística", f"{score:.0f}%", f"{sum(i['ok'] for i in chk)}/{len(chk)} OK")
     if vpl > 0 and score == 100:
-        r2.success("🏆 **PARECER INTEGRADO:** Imóvel financeiramente viável e 100% regular.")
+        r2.success("🏆 **PARECER INTEGRADO:** Imóvel viável, regular e apto para financiamento e valorização na revenda.")
     elif vpl > 0:
-        r2.warning("⚠️ **PARECER INTEGRADO:** Viável financeiramente, mas regularize pendências.")
+        r2.warning("⚠️ **PARECER INTEGRADO:** Viável financeiramente, mas regularize as pendências antes da assinatura.")
     else:
-        r2.error("🚨 **PARECER INTEGRADO:** Alto risco financeiro e/ou documental.")
+        r2.error("🚨 **PARECER INTEGRADO:** Alto risco financeiro e/ou documental. Reavalie o investimento.")
+
+    st.info(
+        "💼 **Orientação Técnica:** A regularização plena no Registro de Imóveis viabiliza financiamento bancário "
+        "e preserva o valor de revenda. Para fechar um bom negócio com segurança jurídica, conte sempre com o "
+        "auxílio técnico de um **Corretor de Imóveis credenciado (CRECI)** na avaliação de mercado e conferência documental."
+    )
+
+with aba4:
+    render_aba_troca_experiencia()
 
 st.divider()
 dl1, dl2 = st.columns(2)
 dl1.download_button("📄 Baixar Cartilha e Diagnóstico (PDF)", gerar_pdf(dados, vpl, tir, score, to_calc, to_max, chk), "Cartilha_Viabilidade.pdf", "application/pdf", use_container_width=True)
 dl2.download_button("📊 Baixar Planilha com Fórmulas (.xlsx)", gerar_excel(dados, fluxos, chk, to_calc, to_max), "Planilha_Viabilidade.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-    
