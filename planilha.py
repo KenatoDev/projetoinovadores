@@ -348,14 +348,13 @@ def gerar_excel(d, fluxos, chk, to_calc, to_max, vpl, tir, score):
         ws.cell(linha, 1).font = fonte_normal
         ws.cell(linha, 2).font = fonte_negrito
         ws.cell(linha, 2).number_format = formato
+    
+    for coluna in (1, 2):
+        celula = ws.cell(row=linha, column=coluna)
+        celula.fill = preenchimento_resultado
+        celula.border = borda
 
-        for coluna in (1, 2):
-            ws.cell(coluna=coluna, row=linha).fill = (
-                preenchimento_resultado
-            )
-            ws.cell(linha, coluna).border = borda
-
-    linha_obs = linha_indicadores + len(indicadores) + 2
+        linha_obs = linha_indicadores + len(indicadores) + 2
 
     ws.merge_cells(
         start_row=linha_obs,
