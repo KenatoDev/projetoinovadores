@@ -830,7 +830,6 @@ with aba3:
         )
 
         to_max = a3.number_input(
-            "Limite TO (
             "Limite TO (%)",
             min_value=1.0,
             max_value=100.0,
