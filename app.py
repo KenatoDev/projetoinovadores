@@ -282,6 +282,50 @@ st.markdown(
             padding: 12px;
         }
     }
+    
+/* CORREÇÃO DE CONTRASTE DOS PAINÉIS */
+.note,
+.professional,
+.status-card,
+.status-info,
+.status-success,
+.status-warning,
+.status-danger {
+    color: #ffffff !important;
+}
+
+.note *,
+.professional *,
+.status-card *,
+.status-info *,
+.status-success *,
+.status-warning *,
+.status-danger * {
+    color: #ffffff !important;
+}
+
+/* PAINÉIS E TÍTULOS EXPANSÍVEIS */
+div[data-testid="stExpander"] details summary {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+div[data-testid="stExpander"] details summary * {
+    color: #1f2937 !important;
+}
+
+/* BOTÕES */
+.stButton button,
+.stDownloadButton button,
+div[data-testid="stFormSubmitButton"] button {
+    color: #ffffff !important;
+}
+
+.stButton button *,
+.stDownloadButton button *,
+div[data-testid="stFormSubmitButton"] button * {
+    color: #ffffff !important;
+}
     </style>
     """,
     unsafe_allow_html=True,
