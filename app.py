@@ -283,48 +283,97 @@ st.markdown(
         }
     }
     
-/* CORREÇÃO DE CONTRASTE DOS PAINÉIS */
-.note,
-.professional,
-.status-card,
-.status-info,
-.status-success,
-.status-warning,
+
+/* ===== CORREÇÃO FINAL DE CONTRASTE ===== */
+
+/* Avisos e cartões: fundo claro e texto escuro */
+.note {
+    background: #EAF2FA !important;
+    color: #17365D !important;
+}
+
+.professional {
+    background: #EDF6F2 !important;
+    color: #174F3E !important;
+}
+
+.status-success {
+    background: #EAF6EF !important;
+    color: #155B35 !important;
+}
+
+.status-warning {
+    background: #FFF6E5 !important;
+    color: #744B08 !important;
+}
+
 .status-danger {
-    color: #ffffff !important;
+    background: #FCEEEE !important;
+    color: #8A2929 !important;
+}
+
+.status-info {
+    background: #EAF2FA !important;
+    color: #17365D !important;
 }
 
 .note *,
 .professional *,
-.status-card *,
-.status-info *,
 .status-success *,
 .status-warning *,
-.status-danger * {
-    color: #ffffff !important;
+.status-danger *,
+.status-info * {
+    color: inherit !important;
 }
 
-/* PAINÉIS E TÍTULOS EXPANSÍVEIS */
+/* Cabeçalhos dos expansores */
+div[data-testid="stExpander"] {
+    background: #FFFFFF !important;
+    color: #263445 !important;
+}
+
 div[data-testid="stExpander"] details summary {
-    background-color: #ffffff !important;
-    color: #1f2937 !important;
+    background: #FFFFFF !important;
+    color: #17365D !important;
 }
 
-div[data-testid="stExpander"] details summary * {
-    color: #1f2937 !important;
+div[data-testid="stExpander"] details summary p,
+div[data-testid="stExpander"] details summary span,
+div[data-testid="stExpander"] details summary svg {
+    color: #17365D !important;
+    fill: #17365D !important;
 }
 
-/* BOTÕES */
-.stButton button,
-.stDownloadButton button,
+/* Conteúdo interno dos expansores */
+div[data-testid="stExpander"] details > div {
+    background: #FFFFFF !important;
+    color: #263445 !important;
+}
+
+/* Alertas nativos do Streamlit */
+div[data-testid="stAlert"] {
+    background: #EAF2FA !important;
+    color: #17365D !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #17365D !important;
+}
+
+/* Botões de ação e exportação */
+div.stButton > button,
+div.stDownloadButton > button,
 div[data-testid="stFormSubmitButton"] button {
-    color: #ffffff !important;
+    background: #17365D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #17365D !important;
 }
 
-.stButton button *,
-.stDownloadButton button *,
+div.stButton > button *,
+div.stDownloadButton > button *,
 div[data-testid="stFormSubmitButton"] button * {
-    color: #ffffff !important;
+    color: #FFFFFF !important;
 }
     </style>
     """,
